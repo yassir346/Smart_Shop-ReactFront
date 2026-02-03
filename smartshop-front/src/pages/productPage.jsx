@@ -10,7 +10,6 @@ const ProductList = () => {
 
     const navigate = useNavigate();
 
-    // This triggers every time 'page' or 'searchTerm' changes
     useEffect(() => {
         fetchProducts();
     }, [page, searchTerm]);
