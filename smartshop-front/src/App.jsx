@@ -1,35 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import ProductList from './pages/productPage.jsx';
+import ProductPage from "./pages/productPage.jsx";
+import AddProduct from './pages/AddProduct';
 
 function App() {
-  const [count, setCount] = useState(0)
+    return (
+        <Router>
+            <div className="min-h-screen bg-gray-50">
+                {/* Simple Navbar so you can click around */}
+                <nav className="p-4 bg-blue-600 text-white flex gap-4">
+                    <Link to="/" className="hover:underline">Home</Link>
+                    <Link to="/products" className="hover:underline">Products</Link>
+                    <Link to="/clients" className="hover:underline">Clients</Link>
+                </nav>
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+                {/* The "Map" that decides what to show */}
+                <div className="container mx-auto mt-8">
+                    <Routes>
+                        <Route path="/" element={<h1 className="text-3xl p-6">Welcome to SmartShop</h1>} />
+                        <Route path="/products" element={<ProductPage />} />
+                        <Route path="/products/new" element={<AddProduct />} />
+                    </Routes>
+                </div>
+            </div>
+        </Router>
+    );
 }
 
-export default App
+export default App;
